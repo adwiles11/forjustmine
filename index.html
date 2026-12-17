@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#a9dcf5">
+<title>A Little Something for Yasmin ♡</title>
+<style>
+:root{--sky:#a9dcf5;--sky2:#eaf8ff;--blue:#4e9fc9;--ink:#31566b;--cream:#fffaf0;--pink:#f5b8ca}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Georgia,'Times New Roman',serif;color:var(--ink)}
+body{background:linear-gradient(180deg,#9bd7f5 0%,#e8f7ff 60%,#fff 100%);overflow-x:hidden}
+button,input,textarea{font:inherit}button{cursor:pointer}
+#loading{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:linear-gradient(145deg,#8bcff0,#eaf8ff);transition:opacity .8s,visibility .8s}
+#loading.hide{opacity:0;visibility:hidden}.loader-heart{font-size:76px;animation:beat .8s infinite alternate;filter:drop-shadow(0 8px 12px #4b9bc455)}
+.loading-caption{margin-top:18px;letter-spacing:3px;font:12px Arial,sans-serif;text-transform:uppercase;color:#386b87}
+@keyframes beat{to{transform:scale(1.22)}}
+#app{min-height:100svh;position:relative}
+.slide{display:none;min-height:100svh;padding:28px 18px 42px;animation:enter .8s both}
+.slide.active{display:flex;align-items:center;justify-content:center}
+@keyframes enter{from{opacity:0;transform:translateY(18px) scale(.99);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+.scene{width:min(760px,100%);margin:auto;text-align:center;position:relative}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#5689a4}
+h1{font-size:clamp(30px,7vw,52px);font-weight:normal;margin:10px 0;color:#315f79}
+.subtitle{font:14px/1.7 Arial,sans-serif;color:#52758a}
+.cloud{position:fixed;width:130px;height:42px;background:#ffffffa8;border-radius:50px;filter:blur(.3px);z-index:-1}
+.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%}.cloud:before{width:60px;height:60px;left:20px;top:-25px}.cloud:after{width:75px;height:75px;right:15px;top:-34px}
+.c1{top:12%;left:-35px}.c2{top:30%;right:-40px;transform:scale(.8)}.c3{bottom:12%;left:15%;transform:scale(.6)}
+.house-scene{height:230px;position:relative;margin:12px auto 22px;max-width:440px}
+.house{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:220px;height:142px;background:#fff7e9;border:3px solid #83b9d3;border-radius:8px 8px 3px 3px;box-shadow:0 9px 0 #78b3d0}
+.roof{position:absolute;top:-78px;left:-19px;width:252px;height:100px;background:#e99e9e;clip-path:polygon(50% 0,100% 100%,0 100%);border-bottom:5px solid #c77e84}
+.window{position:absolute;top:35px;left:26px;width:43px;height:47px;background:#a8dcf5;border:4px solid #fff;border-radius:5px;box-shadow:inset 0 0 0 2px #75b3d2}
+.door{position:absolute;bottom:0;right:28px;width:48px;height:82px;background:#9ac7d9;border:4px solid #fff;border-bottom:0;border-radius:7px 7px 0 0}
+.mailbox{position:absolute;bottom:13px;left:calc(50% + 115px);width:74px;height:64px;border-radius:9px 9px 5px 5px;background:#4f9ec7;border:3px solid #347da5;box-shadow:0 6px 0 #347da533;cursor:pointer;transition:.25s}
+.mailbox:before{content:"";position:absolute;top:-13px;left:-5px;width:78px;height:20px;border-radius:9px 9px 3px 3px;background:#397fa8}
+.mailbox:after{content:"♡";position:absolute;inset:13px 0;color:white;font-size:27px}
+.mailbox:hover{transform:translateY(-7px) rotate(-3deg)}
+.mailbox.open:after{content:"✉"}
+.letter{max-width:620px;margin:0 auto;background:#fffdf7;padding:27px 25px;border:1px solid #f0dfc7;border-radius:4px;box-shadow:0 14px 35px #477e9930;text-align:left;display:none;animation:letter .6s both}
+.letter.show{display:block}@keyframes letter{from{opacity:0;transform:translateY(18px) rotate(-1deg)}to{opacity:1;transform:none}}
+.letter h2{text-align:center;font-weight:normal;color:#659db8;margin:0 0 18px}.letter p{font-size:16px;line-height:1.8;margin:0 0 13px;color:#5c6265}
+.hint{font:12px Arial,sans-serif;letter-spacing:.7px;color:#5886a0;margin:22px 0 0}
+.continue{border:0;background:#4f9fc8;color:white;border-radius:30px;padding:13px 24px;margin-top:18px;box-shadow:0 5px 0 #347da5;font:13px Arial,sans-serif;letter-spacing:1px}
+.continue:hover{transform:translateY(-2px)}
+/* slide 2 */
+.restaurant{background:linear-gradient(#d9f1ff,#f8fcff);border-radius:28px;padding:25px 15px 30px;box-shadow:0 18px 45px #467f9925;border:1px solid #fff;max-width:570px;margin:22px auto}
+.tabletop{height:260px;background:#d9b99d;border-radius:48% 48% 22px 22px/35% 35% 18px 18px;box-shadow:inset 0 8px 0 #f0d4b7,0 12px 0 #bd987d;position:relative;display:grid;place-items:center;margin:0 auto 20px;max-width:440px}
+.plate{width:min(300px,80vw);height:220px;background:#fff;border:10px solid #e7edf0;border-radius:50%;box-shadow:0 7px 12px #755a4433,inset 0 0 0 2px #d8e4e9;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;touch-action:none;user-select:none}
+.cake{position:absolute;top:36px;width:88px;height:70px;background:#f3d3a7;clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 4px 2px #b98d62);z-index:1}
+.cake:after{content:"";position:absolute;inset:12px 0 0;background:#fff0d5;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.condensed{font:bold 22px 'Comic Sans MS',cursive;color:#754b37;letter-spacing:1px;transform:rotate(-3deg);z-index:2;margin-top:55px}
+.choices{display:flex;gap:25px;z-index:2;font:bold 29px Arial,sans-serif;color:#8b5540}
+.choice{padding:5px 10px;border-radius:8px;transition:.2s}.choice.erased{opacity:0;transform:scale(.5);pointer-events:none}
+.spoon{font-size:45px;position:fixed;z-index:10;pointer-events:none;display:none;transform:rotate(-35deg);filter:drop-shadow(0 4px 3px #0003)}
+.spoon-tip{font:12px Arial,sans-serif;color:#7d604d}
+.answer-status{font:13px Arial,sans-serif;color:#477e99;min-height:20px;margin-top:12px}
+/* slide 3/4 */
+.result-card,.reply-card{max-width:610px;margin:22px auto;background:#fffdf8;border:1px solid #e5f0f4;border-radius:18px;padding:30px 25px;box-shadow:0 16px 40px #477e9920;text-align:left}
+.result-card{text-align:center}.result-card h2,.reply-card h2{font-weight:normal;color:#548eac}
+.result-card p,.reply-card p{font-size:16px;line-height:1.8;color:#586a72}
+.music{display:flex;align-items:center;gap:12px;background:#eaf7fd;border-radius:14px;padding:12px;margin:18px 0;font:13px Arial,sans-serif}
+.music button{border:0;background:#4f9fc8;color:#fff;width:42px;height:42px;border-radius:50%;font-size:18px}
+.music small{display:block;color:#6e91a3;margin-top:4px}
+textarea{width:100%;resize:vertical;border:1px solid #c7e0ed;border-radius:12px;padding:14px;background:#fbfeff;color:#31566b;outline:none;min-height:125px}
+textarea:focus,input:focus{border-color:#5aa6ce;box-shadow:0 0 0 3px #a9dcf544}
+.upload{display:block;border:2px dashed #a7cfe2;border-radius:15px;padding:22px;text-align:center;background:#f5fbff;cursor:pointer;margin:10px 0 18px;font:13px Arial,sans-serif;color:#5686a0}
+.upload input{display:none}.preview{max-width:100%;max-height:220px;border-radius:12px;display:none;margin:12px auto}
+.send{width:100%;border:0;background:#4f9fc8;color:white;padding:15px;border-radius:30px;font:14px Arial,sans-serif;letter-spacing:1px}
+.note{font:11px/1.6 Arial,sans-serif;color:#819aa7;margin-top:12px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#315f79;color:white;padding:12px 18px;border-radius:30px;font:12px Arial,sans-serif;display:none;z-index:30;max-width:90%;text-align:center}
+@media(max-width:520px){.slide{padding:20px 14px 32px}.house-scene{transform:scale(.88);transform-origin:center}.mailbox{left:calc(50% + 96px)}.letter{padding:22px 19px}.letter p,.result-card p,.reply-card p{font-size:15px}.restaurant{padding:18px 9px}.tabletop{height:235px}.plate{height:200px}}
+</style>
+</head>
+<body>
+<div id="loading"><div style="text-align:center"><div class="loader-heart">♡</div><div class="loading-caption">A little something for Yasmin</div></div></div>
+<div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+<div id="app">
+<section class="slide active" id="s1">
+ <div class="scene">
+  <div class="eyebrow">A little letter • 01</div><h1>Something for you, Yasmin</h1>
+  <p class="subtitle">Ada sesuatu yang ingin aku sampaikan. Coba periksa kotak suratnya.</p>
+  <div class="house-scene">
+   <div class="house"><div class="roof"></div><div class="window"></div><div class="door"></div></div>
+   <button class="mailbox" id="mailbox" aria-label="Buka kotak surat"></button>
+  </div>
+  <div class="letter" id="openingLetter">
+   <h2>Dear Yasmin ♡</h2>
+   <p>Hai, Yasmin.</p>
+   <p>Nggak terasa ya, ternyata kita sudah berteman selama 32 hari. Memang belum terlalu lama, tapi aku mau berterima kasih karena kamu sudah mau mengenal dan berteman denganku.</p>
+   <p>Jujur, dulu aku bahkan sempat berpikir kalau mendapatkan nomor kamu saja rasanya seperti sesuatu yang mustahil. Tapi sekarang, kita sudah melewati lebih dari satu bulan dengan obrolan-obrolan kecil yang mungkin terlihat sederhana, tetapi punya arti tersendiri buat aku.</p>
+   <p>Mulai dari bercanda bersama, saling mengirim stiker, video, emoji, sampai hal-hal kecil yang tanpa sadar menjadi bagian dari hari-hariku.</p>
+   <p>Bahkan ketika HP-ku disita guru, aku masih menyempatkan diri meminjam HP ayahku hanya supaya tetap bisa menghubungimu. Mungkin terdengar sederhana atau sedikit berlebihan, tapi ada alasan kenapa aku melakukan itu.</p>
+   <p>Karena aku memang senang berbicara denganmu.</p>
+   <p>Dan semakin lama kita saling mengenal, semakin aku sadar kalau perasaanku bukan sekadar rasa nyaman sebagai teman.</p>
+   <p>Sejujurnya, aku suka sama kamu. Bahkan, aku sudah menyimpan perasaan ini cukup lama.</p>
+   <p>Setelah banyak berpikir, akhirnya aku memutuskan kalau sekarang adalah waktunya untuk jujur tentang apa yang selama ini aku rasakan.</p>
+   <p>Jadi, Yasmin... ada satu pertanyaan yang ingin aku tanyakan kepadamu. ♡</p>
+   <p style="text-align:right;margin-top:24px">— Adam</p>
+  </div>
+  <p class="hint" id="s1hint">KLIK KOTAK SURAT UNTUK MEMBUKA AMPLOP</p>
+  <p class="hint" id="tap1" hidden>Klik di mana saja untuk lanjut</p>
+ </div>
+</section>
+<section class="slide" id="s2">
+ <div class="scene">
+  <div class="eyebrow">The question • 02</div><h1>Yasmin, may I ask you something?</h1>
+  <p class="subtitle">Ada satu hal yang ingin aku tanyakan langsung kepadamu.</p>
+  <div class="restaurant">
+   <div class="tabletop"><div class="plate" id="plate">
+    <div class="cake"></div><div class="condensed">WILL YOU BE<br>MY GIRLFRIEND?</div>
+    <div class="choices"><span class="choice" id="yes">YES</span><span class="choice" id="no">NO</span></div>
+   </div></div>
+   <div class="spoon-tip">🥄 Geser sendok di atas kata yang ingin kamu hapus.</div>
+   <div class="answer-status" id="answerStatus">Belum ada jawaban yang dipilih.</div>
+  </div>
+  <p class="hint">Sisakan satu kata YES / NO sebagai jawabanmu dan hapus kata yang tidak jadi jawabanmu.</p>
+  <button class="continue" id="toReaction" disabled style="opacity:.45">LANJUTKAN ♡</button>
+ </div>
+</section>
+<section class="slide" id="s3">
+ <div class="scene">
+  <div class="eyebrow">Your answer • 03</div><h1 id="reactionTitle">A letter for you</h1>
+  <div class="result-card" id="reactionCard"></div>
+  <p class="hint">Klik di mana saja untuk lanjut</p>
+  <button class="continue" id="toMessage">LANJUT KE PESAN ♡</button>
+ </div>
+</section>
+<section class="slide" id="s4">
+ <div class="scene">
+  <div class="eyebrow">A message for Adam • 04</div><h1>One last thing...</h1>
+  <p class="subtitle">Kalau kamu berkenan, tinggalkan sedikit pesan untuk Adam.</p>
+  <div class="reply-card">
+   <form id="emailForm" action="https://formsubmit.co/adamholic11@gmail.com" method="POST" enctype="multipart/form-data" target="formsubmit-frame">
+    <input type="hidden" name="_subject" value="Jawaban Yasmin untuk Adam 💌">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_honey" value="">
+    <input type="hidden" name="name" value="Yasmin">
+    <input type="hidden" name="answer" id="answerField" value="">
+    <h2>Dear Adam,</h2>
+    <label for="reply" class="subtitle">Tulis pesanmu di sini</label>
+    <textarea id="reply" name="message" placeholder="Ada sesuatu yang ingin aku sampaikan..."></textarea>
+    <p style="margin-bottom:7px">Satu foto pilihanmu untuk Adam ♡</p>
+    <label class="upload">♡ Pilih foto terbaik dari galerimu<input id="photo" name="attachment" type="file" accept="image/jpeg,image/png,image/webp"><span id="fileName">Foto bersifat opsional. Kirim hanya jika kamu nyaman.</span><img class="preview" id="preview" alt="Pratinjau foto pilihan"></label>
+    <div class="music" id="musicBox"><button type="button" id="playMusic" aria-label="Putar musik">▶</button><div><strong>A little song for us</strong><small id="musicLabel">Musik tersedia jika Adam menambahkan file lagu.</small></div></div>
+    <button type="submit" class="send" id="send">KIRIM PESAN & FOTO ♡</button>
+    <p class="note">Pesan dan foto dikirim ke Adam melalui FormSubmit. Foto tidak ditampilkan secara publik. Kamu bebas mengosongkan foto jika tidak ingin membagikannya.</p>
+    <p id="sendStatus" class="note" role="status"></p>
+   </form>
+  </div>
+  <iframe name="formsubmit-frame" id="formsubmit-frame" title="Status pengiriman" style="display:none"></iframe>
+  <p class="hint">Thank you for taking the time to read this. ♡</p>
+ </div>
+</section>
+</div>
+<div class="spoon" id="spoon">🥄</div><div id="toast"></div>
+<audio id="audio" preload="none"></audio>
+<script>
+/* Pengiriman email menggunakan FormSubmit melalui form multipart biasa. */
+const OWNER_EMAIL = "adamholic11@gmail.com";
+const MUSIC_URL = "separuhaku.mp3"; // Nanti isi sendiri dengan URL file musik yang kamu pilih.
+const slides=[...document.querySelectorAll('.slide')];let current=0,opened=false,choice=null,erased={yes:false,no:false};
+const $=id=>document.getElementById(id);
+function showSlide(n){slides[current].classList.remove('active');current=n;slides[current].classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+setTimeout(()=>$('loading').classList.add('hide'),1700);
+$('mailbox').addEventListener('click',()=>{if(opened)return;opened=true;$('mailbox').classList.add('open');$('openingLetter').classList.add('show');$('s1hint').hidden=true;$('tap1').hidden=false;});
+$('s1').addEventListener('click',e=>{if(opened&&e.target.closest('#openingLetter')===null&&e.target.id!=='mailbox')showSlide(1);});
+$('openingLetter').addEventListener('click',e=>e.stopPropagation());
+const spoon=$('spoon'),plate=$('plate');let rubbing=false;
+function eraseAt(x,y){const r=plate.getBoundingClientRect();if(x<r.left||x>r.right||y<r.top||y>r.bottom)return;for(const key of ['yes','no']){const el=$(key).getBoundingClientRect();if(x>=el.left-12&&x<=el.right+12&&y>=el.top-12&&y<=el.bottom+12&&!erased[key]){erased[key]=true;$(key).classList.add('erased');choice=key==='yes'?'no':'yes';$('answerStatus').textContent='Jawabanmu: '+choice.toUpperCase()+' ♡';$('toReaction').disabled=false;$('toReaction').style.opacity='1';}}}
+plate.addEventListener('pointerdown',e=>{rubbing=true;spoon.style.display='block';spoon.style.left=e.clientX+'px';spoon.style.top=e.clientY+'px';eraseAt(e.clientX,e.clientY);});
+window.addEventListener('pointermove',e=>{if(!rubbing)return;spoon.style.left=e.clientX+'px';spoon.style.top=e.clientY+'px';eraseAt(e.clientX,e.clientY);});
+window.addEventListener('pointerup',()=>{rubbing=false;spoon.style.display='none';});
+$('toReaction').addEventListener('click',()=>{if(!choice)return;showReaction();showSlide(2);});
+function showReaction(){const card=$('reactionCard');if(choice==='yes'){$('reactionTitle').textContent='You just made me so happy ♡';card.innerHTML=`<div style="font-size:48px">💙</div><h2>Yasmin, thank you.</h2><p>Akhirnya... kita resmi memulai cerita baru bersama.</p><p>Aku senang kamu memilih untuk berjalan bersama aku. Aku nggak bisa janji semuanya akan selalu sempurna, tapi aku ingin kita saling mengenal lebih jauh, saling menghargai, dan menjalani semuanya dengan tulus.</p><p>Terima kasih sudah memberi aku kesempatan ini. Happy beginning for us. ♡</p><div class="music"><button id="resultPlay">▶</button><div><strong>A little song for us</strong><small>Putar lagu spesial kita.</small></div></div>`;setupMusicButton('resultPlay');}else{$('reactionTitle').textContent='Thank you for being honest';card.innerHTML=`<div style="font-size:48px">💌</div><h2>Nggak apa-apa, Yasmin.</h2><p>Terima kasih sudah membaca sampai sejauh ini dan sudah jujur tentang perasaanmu.</p><p>Jujur, mungkin aku akan sedikit sedih, karena aku memang berharap jawabannya berbeda. Tapi aku menghargai keputusanmu dan aku nggak ingin membuatmu merasa bersalah atau terpaksa.</p><p>Terima kasih untuk 32 hari pertemanan dan semua obrolan kecil yang pernah kita lewati. Semoga kita tetap bisa saling menghargai. Jaga diri baik-baik, ya. ♡</p>`;}}
+$('toMessage').addEventListener('click',()=>showSlide(3));
+function setupMusicButton(id){const b=$(id);if(!b)return;b.addEventListener('click',toggleMusic);}
+function toggleMusic(){if(!MUSIC_URL){toast('Musik belum ditambahkan. Adam perlu mengatur file musik terlebih dahulu.');return;}if(!$('audio').src)$('audio').src=MUSIC_URL;if($('audio').paused){$('audio').play().then(()=>{$('playMusic').textContent='Ⅱ';if($('resultPlay'))$('resultPlay').textContent='Ⅱ';}).catch(()=>toast('Musik tidak dapat diputar.'));}else{$('audio').pause();$('playMusic').textContent='▶';if($('resultPlay'))$('resultPlay').textContent='▶';}}
+$('playMusic').addEventListener('click',toggleMusic);
+$('photo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){toast('Pilih file gambar.');e.target.value='';return;}if(f.size>8*1024*1024){toast('Ukuran foto maksimal 8 MB.');e.target.value='';return;}$('fileName').textContent=f.name;$('preview').src=URL.createObjectURL(f);$('preview').style.display='block';});
+const emailForm = $('emailForm');
+let formWasSubmitted = false;
+emailForm.addEventListener('submit', (e) => {
+ const message = $('reply').value.trim();
+ const file = $('photo').files[0];
+ if (!message && !file) {
+  e.preventDefault();
+  toast('Tulis pesan atau pilih foto terlebih dahulu.');
+  return;
+ }
+ if (file && file.size > 8 * 1024 * 1024) {
+  e.preventDefault();
+  toast('Ukuran foto maksimal 8 MB.');
+  return;
+ }
+ $('answerField').value = choice ? choice.toUpperCase() : 'BELUM DIPILIH';
+ formWasSubmitted = true;
+ $('send').disabled = true;
+ $('send').textContent = 'MENGIRIM...';
+ $('sendStatus').textContent = 'Form sedang dikirim. Tunggu sebentar dan jangan tutup halaman ini.';
+});
+$('formsubmit-frame').addEventListener('load', () => {
+ if (!formWasSubmitted) return;
+ $('sendStatus').textContent = 'Permintaan pengiriman sudah diproses oleh FormSubmit. Periksa inbox dan folder spam Gmail Adam untuk memastikan email diterima.';
+ $('send').disabled = false;
+ $('send').textContent = 'KIRIM PESAN & FOTO ♡';
+ formWasSubmitted = false;
+});
+
+function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',3200);}
+</script>
+</body></html>
